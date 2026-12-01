@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using MainMenuScene1;
 using MainMenuScene;
 public class MainMenuGameLoop : MonoBehaviour
 {

@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-namespace MainMenuScene1
+namespace MainMenuScene
 {
     public class UIController:AbstractController
     {

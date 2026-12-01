@@ -5,7 +5,7 @@ using UnityEngine;
 public class  UnityTool
 {
     // 声明一个静态字段,一个变量,用来存放UnityTool创建出来的对象实例(static说明字段属于类本身,不属于某个对象)
-    private static UnityTool instance;  // 
+    private static UnityTool instance;
     // 对外提供单例入口,其他代码通过它取得工具对象(UnityTool.Instance)
     public static UnityTool Instance                                    // 属性
     // 属性的读取部分,代码读取UnityTool.Instance时,会执行get里面的内容
