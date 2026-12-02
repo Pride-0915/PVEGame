@@ -1,0 +1,218 @@
+{
+  "main": {
+    "id": "af0cfe7b7d256b43",
+    "type": "split",
+    "children": [
+      {
+        "id": "84488f946dedacf3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "134f177893714868",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "00_指令速查.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "00_指令速查"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "f9416f8297010f2e",
+    "type": "split",
+    "children": [
+      {
+        "id": "5f2770a6fb109ce1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "340927069ca0b4d0",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "a0455d34b22d879f",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "tag:代码组织",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "be6ca27e9eee3722",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 253.5
+  },
+  "right": {
+    "id": "dc9a212babd709e5",
+    "type": "split",
+    "children": [
+      {
+        "id": "09781c622a36453b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6ec05269d7e8f3a7",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "07511cc8887256b3",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "ea6c7353e681e4b4",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "4a50a7b9b26b306d",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "32c1e9ecb4a78c0c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "134f177893714868",
+  "lastOpenFiles": [
+    "90_Logs/2026-12-02.md",
+    "00_指令速查.md",
+    "00_使用说明.md",
+    "20_Concepts/概念 · foreach 集合遍历.md",
+    "20_Concepts/概念 · Unity 生命周期方法.md",
+    "20_Concepts/概念 · CSharp protected 访问修饰符.md",
+    "20_Concepts/概念 · CSharp 虚方法与重写.md",
+    "20_Concepts/概念 · CSharp 命名空间.md",
+    "20_Concepts/概念 · CSharp 抽象类.md",
+    "20_Concepts/概念 · 中介者模式.md",
+    "20_Concepts/概念 · 外观模式 Facade.md",
+    "20_Concepts/概念 · 泛型.md",
+    "AGENTS.md",
+    "示例/概念 · Unity 生命周期执行顺序.md",
+    "示例/流程 · 一次攻击从按键到扣血.md",
+    "10_Scripts/脚本 · MiddleSceneGameLoop.md",
+    "10_Scripts/脚本 · MiddleScene.Facade.md",
+    "10_Scripts/脚本 · Knight.md",
+    "10_Scripts/脚本 · AbstractFacade.md",
+    "00_Inbox/认识MonoBehaviour.md",
+    "99_Templates/脚本笔记模板.md",
+    "99_Templates/概念笔记模板.md",
+    "示例/脚本 · PlayerController.md",
+    "50_MOC/中间场景游戏循环 MOC.md",
+    "30_Flows/流程 · 中间场景 Facade 初始化与逐帧更新.md",
+    "10_Scripts/脚本 · UnityTool.md",
+    "未命名"
+  ]
+}
