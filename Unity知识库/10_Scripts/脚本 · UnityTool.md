@@ -3,8 +3,9 @@ type: script
 title: "脚本 · UnityTool"
 code_path: ../Assets/Scripts/UnityTool.cs
 class: UnityTool
-base:
-namespace:
+base: "System.Object (implicit)"
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 工具类, 组件查找]
 status: 待补讲解
 created: 2026-12-02
@@ -17,9 +18,9 @@ modified: 2026-12-02
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：通过 `GetComponentFromChildren<T>(obj, name)` 遍历给定 `GameObject` 的 Transform 层级，按名称查找目标物体上的组件并返回；输入是物体、名称和组件类型，产出是匹配组件或类型默认值。
+- 它不负责：不创建或修改被查找的物体，也不保证目标名称或组件存在。
+- 为什么单独成一个类：集中提供可复用的层级组件查找入口。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -44,6 +45,11 @@ modified: 2026-12-02
 
 - `GameObject.GetComponentsInChildren<Transform>()`。
 - `Transform.GetComponent<T>()`。
+
+## 谁调用了它
+
+- [[脚本 · IPlayerState]] —— 查找名为 `Sprite` 的子物体上的 `Animator`。
+- [[脚本 · PanelRoot]] —— 查找 `ButtonStart` 上的 `Button`。
 
 ## 用到的知识点
 

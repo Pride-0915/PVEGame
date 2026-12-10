@@ -2,8 +2,9 @@
 type: script
 code_path: ../Assets/Scripts/Character/ICharacter.cs
 class: ICharacter
-base:
-namespace:
+base: "System.Object (implicit)"
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 角色, 基类]
 status: 待补讲解
 created: 2026-12-08
@@ -16,9 +17,9 @@ modified: 2026-12-08
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：接收角色 `GameObject` 并保存引用，通过 `GameUpdate()` 驱动初始化和角色更新回调；输入是场景物体引用及上层更新调用，产出是对角色回调的调度和物体朝向设置。
+- 它不负责：不实现具体角色或玩家的行为，也不自行从场景查找角色物体。
+- 为什么单独成一个类：为角色派生类集中提供物体引用、更新回调、移除标记和朝向接口。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -32,6 +33,7 @@ modified: 2026-12-08
 | `Remove()` | `public void` | 设置请求移除标记 |
 | `isLeft` | `bool` 属性 | 读取朝向状态并设置物体旋转 |
 | `isShouldRemove` / `isAlreadyRemove` | `private bool` 字段 | 移除流程标记；本文件只设置请求移除标记 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -49,6 +51,11 @@ modified: 2026-12-08
 
 - `GameObject.transform` —— 通过只读属性取得角色物体的 Transform。
 - `Quaternion.Euler()` / `Quaternion.identity` —— 为 `isLeft` 设置旋转值。
+
+## 谁调用了它
+
+- [[脚本 · IPlayer]] —— 继承本类，并通过 `base` 调用角色更新逻辑。
+- [[脚本 · PlayerController]] —— 经 `MainPlayer` 调用继承的 `GameUpdate()`。
 
 ## 用到的知识点
 

@@ -2,8 +2,9 @@
 type: script
 code_path: ../Assets/Scripts/StateMachine/IState.cs
 class: IState
-base:
-namespace:
+base: "System.Object (implicit)"
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 状态机, 抽象类]
 status: 待补讲解
 created: 2026-12-10
@@ -16,9 +17,9 @@ modified: 2026-12-10
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：保存所属状态机引用，并通过 `GameUpdate()` 管理状态的一次性初始化、进入回调和每次更新，通过 `OnExit()` 重置进入标记；输入是所属状态机及状态更新/退出调用，产出是状态回调执行。
+- 它不负责：不选择当前状态，也不实现具体状态行为。
+- 为什么单独成一个类：为所有具体状态统一定义状态机引用和回调调度。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -29,6 +30,7 @@ modified: 2026-12-10
 | `OnInit()` / `OnEnter()` / `OnUpdate()` | `protected virtual void` | 提供状态初始化、进入及更新扩展点 |
 | `GameUpdate()` | `public virtual void` | 首次初始化后调用状态更新回调 |
 | `OnExit()` | `public virtual void` | 重置进入标记，使再次切入时重新进入 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -47,6 +49,11 @@ modified: 2026-12-10
 
 - [[脚本 · IStateMachine]] —— 保存状态机引用并由其调用状态更新。
 - [[脚本 · IPlayerState]] —— 由玩家状态基类进一步使用通用状态回调。
+
+## 谁调用了它
+
+- [[脚本 · IPlayerState]] —— 继承本类。
+- [[脚本 · IStateMachine]] —— 对当前状态调用 `GameUpdate()` 和 `OnExit()`。
 
 ## 用到的知识点
 

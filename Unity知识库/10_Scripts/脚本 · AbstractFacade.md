@@ -3,8 +3,9 @@ type: script
 title: "脚本 · AbstractFacade"
 code_path: ../Assets/Scripts/Facade/AbstractFacade.cs
 class: AbstractFacade
-base:
-namespace:
+base: "System.Object (implicit)"
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, Facade, 抽象类]
 status: 待补讲解
 created: 2026-12-02
@@ -17,9 +18,9 @@ modified: 2026-12-02
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：接收场景循环对 `GameUpdate()` 的调用，转发到可覆写的 `OnUpdate()`，并在首次更新时调用 `OnInit()`；输入是显式更新调用，产出是派生场景 Facade 的初始化与更新流程。
+- 它不负责：不创建具体场景控制器，也不实现具体场景的更新内容。
+- 为什么单独成一个类：为各场景 Facade 提供相同的公开更新入口和一次性初始化流程。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -46,6 +47,11 @@ modified: 2026-12-02
 ## 它调用了谁
 
 - [[脚本 · MiddleScene.Facade]] —— 通过虚方法分派进入具体场景实现。
+
+## 谁调用了它
+
+- [[脚本 · MiddleScene.Facade]]、[[脚本 · MainMenuScene.Facade]] —— 继承本类。
+- [[脚本 · MiddleSceneGameLoop]]、[[脚本 · MainMenuGameLoop]] —— 通过具体 Facade 调用继承的 `GameUpdate()` 入口。
 
 ## 用到的知识点
 

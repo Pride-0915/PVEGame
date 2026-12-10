@@ -3,7 +3,8 @@ type: script
 code_path: ../Assets/Scripts/StateMachine/PlayerStateMachine/Knight/KnightWalkState.cs
 class: KnightWalkState
 base: IPlayerState
-namespace:
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 状态机, 骑士]
 status: 待补讲解
 created: 2026-12-10
@@ -16,9 +17,9 @@ modified: 2026-12-10
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：在每次状态更新时读取水平/垂直输入，有输入时按归一化方向和时间步长移动玩家并更新水平方向朝向，无输入时请求切回待机状态；输入是玩家输入轴，产出是玩家位移、朝向变化或状态切换请求。
+- 它不负责：不处理场景物体查找，也不实现待机状态的动画与刚体停止逻辑。
+- 为什么单独成一个类：将骑士行走阶段的移动、朝向和离开条件集中为一个状态。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -27,6 +28,7 @@ modified: 2026-12-10
 | `KnightWalkState(PlayerStateMachine machine)` | 构造函数 | 将玩家状态机传给状态基类 |
 | `OnUpdate()` | `protected override void` | 读取输入、移动角色、更新朝向并判断是否回到待机 |
 | `hor` / `ver` / `moveDir` | 字段 | 保存水平、垂直输入及组合后的方向 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -47,6 +49,11 @@ modified: 2026-12-10
 - [[脚本 · PlayerStateMachine]] —— 请求切换回待机状态。
 - [[脚本 · KnightIdleState]] —— 作为无移动输入时的目标状态。
 - [[脚本 · IPlayer]] —— 设置玩家朝向。
+
+## 谁调用了它
+
+- [[脚本 · KnightIdleState]] —— 有移动输入时请求切换到本状态。
+- [[脚本 · IStateMachine]] —— 经当前状态引用调用状态更新和退出方法。
 
 ## 用到的知识点
 

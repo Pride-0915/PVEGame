@@ -2,8 +2,9 @@
 type: script
 code_path: ../Assets/Scripts/StateMachine/IStateMachine.cs
 class: IStateMachine
-base:
-namespace:
+base: "System.Object (implicit)"
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 状态机, 抽象类]
 status: 待补讲解
 created: 2026-12-08
@@ -16,9 +17,9 @@ modified: 2026-12-10
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：按状态类型缓存状态实例，通过 `SetState<T>()` 创建或复用并切换当前状态，通过 `GameUpdate()` 和 `StopCurrentState()` 驱动其回调；输入是目标状态类型及更新/停止调用，产出是当前状态引用和状态回调执行。
+- 它不负责：不实现具体状态行为，也不自行接收 Unity 生命周期回调。
+- 为什么单独成一个类：将状态缓存、切换和更新流程集中供具体状态机复用。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -30,6 +31,7 @@ modified: 2026-12-10
 | `SetState<T>()` | `public void` 泛型方法 | 创建或复用目标状态并切换当前状态 |
 | `StopCurrentState()` | `public void` | 调用当前状态退出回调 |
 | `GameUpdate()` | `public void` | 更新当前状态 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -50,6 +52,12 @@ modified: 2026-12-10
 - [[通用状态机通过反射创建状态的调用方式是什么]] —— 对应的原始问题记录。
 - [[脚本 · PlayerStateMachine]] —— 派生状态机复用本类的状态管理入口。
 - `IState.OnExit()` / `IState.GameUpdate()` —— 对当前状态调用回调。
+
+## 谁调用了它
+
+- [[脚本 · PlayerStateMachine]] —— 继承本类。
+- [[脚本 · IPlayer]] —— 通过 `PlayerStateMachine.GameUpdate()` 驱动状态更新。
+- [[脚本 · Knight]]、[[脚本 · KnightIdleState]]、[[脚本 · KnightWalkState]] —— 调用继承的 `SetState<T>()` 切换状态。
 
 ## 用到的知识点
 

@@ -2,8 +2,9 @@
 type: script
 code_path: ../Assets/Scripts/Controller/AbstractController.cs
 class: AbstractController
-base:
-namespace:
+base: "System.Object (implicit)"
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 控制器, 抽象类]
 status: 待补讲解
 created: 2026-12-08
@@ -16,9 +17,9 @@ modified: 2026-12-08
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：接收上层对 `GameUpdate()` 的调用，按初始化标记和运行开关依次驱动控制器阶段回调，并每次执行 `AlwaysUpdate()`；输入是显式更新调用及运行开关状态，产出是派生控制器的阶段行为。
+- 它不负责：不自行订阅 Unity 生命周期，也不决定具体控制器阶段中的游戏行为。
+- 为什么单独成一个类：将初始化、运行前/运行中阶段和常驻更新的共同调度集中到基类。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -31,6 +32,7 @@ modified: 2026-12-08
 | `AlwaysUpdate()` | `protected virtual void` | 每次 `GameUpdate()` 都执行的更新入口 |
 | `TurnOnController()` / `TurnOffController()` | `public void` | 切换运行标记 |
 | `isInit` / `isRun` / `isBeforeRunStart` / `isAfterRunStart` | `private bool` 字段 | 记录初始化、运行阶段及一次性回调状态 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -49,6 +51,10 @@ modified: 2026-12-08
 
 - `OnInit()`、`OnBeforeRunUpdate()`、`OnAfterRunUpdate()`、`AlwaysUpdate()` —— 通过虚方法分派到子类实现。
 - `OnBeforeRunStart()` / `OnAfterRunStart()` —— 首次进入对应更新阶段时调用。
+
+## 谁调用了它
+
+- [[脚本 · PlayerController]]、[[脚本 · MainMenuScene.UIController]] —— 继承本类并由各自的 `GameUpdate()` 入口驱动基类流程。
 
 ## 用到的知识点
 

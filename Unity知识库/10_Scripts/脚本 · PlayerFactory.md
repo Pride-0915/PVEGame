@@ -2,8 +2,9 @@
 type: script
 code_path: ../Assets/Scripts/Factory/PlayerFactory.cs
 class: PlayerFactory
-base:
-namespace:
+base: "System.Object (implicit)"
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 工厂, 玩家]
 status: 待补讲解
 created: 2026-12-08
@@ -16,9 +17,9 @@ modified: 2026-12-08
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：接收 `PlayerType`，查找名称与类型对应的场景物体并创建相应玩家对象后以 `IPlayer` 返回；输入是玩家类型，产出是玩家对象引用。
+- 它不负责：不创建或管理场景物体，也不更新返回的玩家对象。
+- 为什么单独成一个类：将按玩家类型选择并创建玩家对象的逻辑集中在一个工厂入口。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -28,6 +29,7 @@ modified: 2026-12-08
 | `instance` | `private static PlayerFactory` 字段 | 缓存工厂实例 |
 | `Instance` | `public static PlayerFactory` 属性 | 首次访问时创建并返回工厂实例 |
 | `GetPlayer(PlayerType type)` | `public IPlayer` 方法 | 按类型选择并返回玩家对象 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -44,6 +46,10 @@ modified: 2026-12-08
 
 - `GameObject.Find()` —— 按玩家类型名称查找场景物体。
 - [[脚本 · Knight]] —— 创建对应玩家对象。
+
+## 谁调用了它
+
+- [[脚本 · PlayerController]] —— 通过 `Instance.GetPlayer(PlayerType.Knight)` 获取骑士玩家。
 
 ## 用到的知识点
 

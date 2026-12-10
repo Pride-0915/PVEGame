@@ -2,8 +2,9 @@
 type: script
 code_path: ../Assets/Scripts/Panels/IPanel.cs
 class: IPanel
-base:
-namespace:
+base: "System.Object (implicit)"
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, UI, 面板, 抽象类]
 status: 待补讲解
 created: 2026-12-10
@@ -16,9 +17,9 @@ modified: 2026-12-10
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：接收可选父面板引用，在 `GameUpdate()` 中执行初始化、递归更新子面板并在未暂停时执行当前面板更新；输入是父面板和上层更新调用，产出是面板层级的更新及面板状态变化。
+- 它不负责：不自动接收 Unity 生命周期回调，也不创建具体子面板或实现具体 UI 行为。
+- 为什么单独成一个类：为面板派生类集中提供层级关系、初始化、更新、暂停和恢复流程。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -30,6 +31,8 @@ modified: 2026-12-10
 | `OnInit()` / `OnEnter()` / `OnUpdate()` / `OnExit()` | `protected virtual void` | 提供面板生命周期扩展点 |
 | `EnterPanel<T>() where T : IPanel` / `GetPanel<T>() where T : IPanel` | 泛型方法 | 按类型操作或查找直接子面板 |
 | `Suspend()` / `Resume()` | `public void` | 设置当前面板的暂停标记 |
+| `IPanel(IPanel panel)` | `public` 构造函数 | 保存父面板并初始化子面板列表 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -49,6 +52,11 @@ modified: 2026-12-10
 - [[脚本 · PanelRoot]] —— 由根面板继承并实现具体初始化。
 - [[概念 · Unity 中的 GameObject]] —— 按类型名查找面板场景物体。
 - [[概念 · Transform]] —— 通过面板物体取得变换组件。
+
+## 谁调用了它
+
+- [[脚本 · PanelRoot]] —— 继承本类。
+- [[脚本 · MainMenuScene.UIController]] —— 创建根面板并经其调用 `GameUpdate()`。
 
 ## 用到的知识点
 

@@ -5,6 +5,7 @@ code_path: ../Assets/Scripts/Facade/MiddleScene/Facade.cs
 class: Facade
 base: AbstractFacade
 namespace: MiddleScene
+interfaces: []
 tags: [unity, 脚本, Facade, 中间场景]
 status: 待补讲解
 created: 2026-12-02
@@ -17,9 +18,9 @@ modified: 2026-12-02
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：在基类首次更新触发的 `OnInit()` 中创建 `PlayerController` 并向 `GameMediator` 登记，之后每次更新控制器；输入是基类更新调用，产出是已登记且逐帧更新的控制器。
+- 它不负责：不直接实现控制器内的玩家创建或角色更新细节。
+- 为什么单独成一个类：为中间场景组织控制器的创建、登记和更新。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -48,6 +49,10 @@ modified: 2026-12-02
 - [[脚本 · AbstractFacade]] —— 调用基类 `OnInit()` / `OnUpdate()`。
 - `PlayerController` —— 创建实例并逐帧调用 `GameUpdate()`。
 - `GameMediator` —— 登记新建的控制器。
+
+## 谁调用了它
+
+- [[脚本 · MiddleSceneGameLoop]] —— 创建本类并逐帧调用继承的 `GameUpdate()`。
 
 ## 用到的知识点
 

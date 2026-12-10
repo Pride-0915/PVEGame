@@ -3,7 +3,8 @@ type: script
 code_path: ../Assets/Scripts/Controller/MiddleScene/PlayerController.cs
 class: PlayerController
 base: AbstractController
-namespace:
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 控制器, 玩家]
 status: 待补讲解
 created: 2026-12-08
@@ -16,9 +17,9 @@ modified: 2026-12-08
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：在控制器初始化时通过 `PlayerFactory` 请求骑士玩家并保存为 `MainPlayer`，之后每次常驻更新调用玩家的 `GameUpdate()`；输入是控制器基类更新流程，产出是玩家对象更新调用。
+- 它不负责：不自行查找场景物体或实现骑士状态行为。
+- 为什么单独成一个类：将玩家实例的获取和逐次更新接入通用控制器流程。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -28,6 +29,7 @@ modified: 2026-12-08
 | `PlayerController()` | 构造函数 | 创建控制器实例 |
 | `OnInit()` | `protected override void` | 通过工厂取得骑士玩家并保存 |
 | `AlwaysUpdate()` | `protected override void` | 调用玩家对象的更新入口 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -46,6 +48,10 @@ modified: 2026-12-08
 - [[脚本 · AbstractController]] —— 调用基类初始化与更新逻辑。
 - [[脚本 · PlayerFactory]] —— 请求创建骑士玩家对象。
 - [[脚本 · IPlayer]] —— 每次控制器更新时调用玩家的 `GameUpdate()`。
+
+## 谁调用了它
+
+- [[脚本 · MiddleScene.Facade]]、[[脚本 · MainMenuScene.Facade]] —— 创建本类、登记到中介者并调用 `GameUpdate()`。
 
 ## 用到的知识点
 

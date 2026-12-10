@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "84488f946dedacf3",
+        "id": "f9152c6111bf15cc",
         "type": "tabs",
         "children": [
           {
-            "id": "134f177893714868",
+            "id": "e4facd1b93955603",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -40,7 +40,7 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
+                "sortOrder": "byModifiedTime",
                 "autoReveal": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:代码组织",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 253.5
+    "width": 200
   },
   "right": {
     "id": "dc9a212babd709e5",
@@ -99,6 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "AGENTS.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -117,6 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "AGENTS.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -159,6 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "AGENTS.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -167,7 +170,8 @@
               "title": "大纲"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -185,34 +189,34 @@
       "bases:新建数据库": false
     }
   },
-  "active": "134f177893714868",
+  "active": "e4facd1b93955603",
   "lastOpenFiles": [
-    "90_Logs/2026-12-02.md",
-    "00_指令速查.md",
     "00_使用说明.md",
-    "20_Concepts/概念 · foreach 集合遍历.md",
+    "00_指令速查.md",
     "20_Concepts/概念 · Unity 生命周期方法.md",
-    "20_Concepts/概念 · CSharp protected 访问修饰符.md",
-    "20_Concepts/概念 · CSharp 虚方法与重写.md",
-    "20_Concepts/概念 · CSharp 命名空间.md",
-    "20_Concepts/概念 · CSharp 抽象类.md",
-    "20_Concepts/概念 · 中介者模式.md",
-    "20_Concepts/概念 · 外观模式 Facade.md",
-    "20_Concepts/概念 · 泛型.md",
     "AGENTS.md",
-    "示例/概念 · Unity 生命周期执行顺序.md",
-    "示例/流程 · 一次攻击从按键到扣血.md",
-    "10_Scripts/脚本 · MiddleSceneGameLoop.md",
-    "10_Scripts/脚本 · MiddleScene.Facade.md",
-    "10_Scripts/脚本 · Knight.md",
-    "10_Scripts/脚本 · AbstractFacade.md",
-    "00_Inbox/认识MonoBehaviour.md",
     "99_Templates/脚本笔记模板.md",
     "99_Templates/概念笔记模板.md",
-    "示例/脚本 · PlayerController.md",
-    "50_MOC/中间场景游戏循环 MOC.md",
-    "30_Flows/流程 · 中间场景 Facade 初始化与逐帧更新.md",
+    "10_Scripts/脚本 · KnightWalkState.md",
     "10_Scripts/脚本 · UnityTool.md",
+    "10_Scripts/脚本 · Knight.md",
+    "10_Scripts/脚本 · AbstractFacade.md",
+    "10_Scripts/脚本 · MiddleScene.Facade.md",
+    "10_Scripts/脚本 · MiddleSceneGameLoop.md",
+    "10_Scripts/脚本 · AbstractController.md",
+    "10_Scripts/脚本 · ICharacter.md",
+    "10_Scripts/脚本 · IPlayer.md",
+    "00_Inbox/认识命名空间.md",
+    "20_Concepts/概念 · CSharp 反射创建状态.md",
+    "20_Concepts/概念 · CSharp is 运算符.md",
+    "20_Concepts/概念 · CSharp 泛型类型参数约束.md",
+    "10_Scripts/脚本 · IState.md",
+    "10_Scripts/脚本 · PanelRoot.md",
+    "10_Scripts/脚本 · IPanel.md",
+    "10_Scripts/脚本 · MainMenuScene.UIController.md",
+    "10_Scripts/脚本 · MainMenuScene.Facade.md",
+    "10_Scripts/脚本 · MainMenuGameLoop.md",
+    "10_Scripts/脚本 · GameMediator.md",
     "未命名"
   ]
 }

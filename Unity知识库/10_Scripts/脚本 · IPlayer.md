@@ -3,7 +3,8 @@ type: script
 code_path: ../Assets/Scripts/Character/IPlayer.cs
 class: IPlayer
 base: ICharacter
-namespace:
+namespace: "(global namespace)"
+interfaces: []
 tags: [unity, 脚本, 玩家, 角色]
 status: 待补讲解
 created: 2026-12-08
@@ -16,9 +17,9 @@ modified: 2026-12-08
 
 ## 这个类在干什么
 
-- 它负责：
-- 它不负责：
-- 为什么单独成一个类：
+- 它负责：接收玩家对应的 `GameObject` 并传给角色基类，在初始化时创建 `PlayerStateMachine` 并查找 `Sprite` 子物体上的 `Animator`，之后驱动状态机更新；输入是场景物体引用和角色更新调用，产出是玩家组件引用及状态更新。
+- 它不负责：不查找或创建场景玩家物体，也不定义具体角色的状态行为。
+- 为什么单独成一个类：为玩家角色集中提供状态机和动画组件初始化及更新接入。
 
 ## 关键成员（只列名字，不贴实现）
 
@@ -29,6 +30,7 @@ modified: 2026-12-08
 | `IPlayer(GameObject obj)` | 构造函数 | 将场景物体传给 `ICharacter` 基类 |
 | `OnInit()` | `protected override void` | 创建玩家状态机并查找 `Sprite` 子物体上的 Animator |
 | `OnCharacterUpdate()` | `protected override void` | 调用基类启动逻辑并更新玩家状态机 |
+| 序列化字段 | — | 未声明 Unity 序列化字段 |
 
 ## 生命周期落点
 
@@ -47,6 +49,13 @@ modified: 2026-12-08
 - [[脚本 · ICharacter]] —— 调用基类构造、初始化与角色更新逻辑。
 - [[脚本 · PlayerStateMachine]] —— 创建状态机并逐次调用其 `GameUpdate()`。
 - `Transform.Find()` / `GetComponent<Animator>()` —— 查找 Sprite 子物体及其 Animator。
+
+## 谁调用了它
+
+- [[脚本 · Knight]] —— 继承本类。
+- [[脚本 · PlayerFactory]] —— 创建 `Knight` 并以 `IPlayer` 类型返回。
+- [[脚本 · PlayerController]] —— 调用玩家对象的 `GameUpdate()`。
+- [[脚本 · PlayerStateMachine]] —— 持有对应玩家引用。
 
 ## 用到的知识点
 

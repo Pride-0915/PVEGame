@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: wym6v-metia
+created: 2026-12-09T13:34:11+08:00
