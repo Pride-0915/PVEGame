@@ -7,7 +7,7 @@ namespace:
 tags: [unity, 脚本, 状态机, 抽象类]
 status: 待补讲解
 created: 2026-12-08
-modified: 2026-12-08
+modified: 2026-12-10
 ---
 
 # 脚本 · IStateMachine
@@ -46,12 +46,15 @@ modified: 2026-12-08
 ## 它调用了谁
 
 - `Activator.CreateInstance()` —— 按运行时类型创建状态对象。
+- [[概念 · CSharp 反射创建状态]] —— `SetState<KnightIdleState>()` 首次使用时以当前状态机为构造参数创建并缓存状态。
+- [[通用状态机通过反射创建状态的调用方式是什么]] —— 对应的原始问题记录。
 - [[脚本 · PlayerStateMachine]] —— 派生状态机复用本类的状态管理入口。
 - `IState.OnExit()` / `IState.GameUpdate()` —— 对当前状态调用回调。
 
 ## 用到的知识点
 
 - [[概念 · 泛型]]
+- [[概念 · CSharp 反射创建状态]]
 
 ## 我还没搞懂的地方
 

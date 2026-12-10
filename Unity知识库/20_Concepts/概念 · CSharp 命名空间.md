@@ -12,12 +12,12 @@ tags:
 difficulty:
 status: 待补讲解
 created: 2026-12-02
-modified: 2026-12-02
+modified: 2026-12-10
 ---
 
 # 概念 · C# 命名空间
 
-原始理解: [[认识namespace]]
+原始理解: [[认识namespace]]、[[认识命名空间]]
 
 > **一句话定义**：
 
@@ -31,6 +31,9 @@ modified: 2026-12-02
 
 - [[脚本 · MiddleScene.Facade]]
 - [[脚本 · MiddleSceneGameLoop]]
+- [[脚本 · MainMenuScene.Facade]]
+- [[脚本 · MainMenuScene.UIController]]
+- [[脚本 · MainMenuGameLoop]]
 
 ## 我还没搞懂的地方
 
